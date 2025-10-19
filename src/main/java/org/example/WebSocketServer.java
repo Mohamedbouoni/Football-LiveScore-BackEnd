@@ -9,10 +9,9 @@ import java.util.Map;
 public class WebSocketServer {
 
     public static void main(String[] args) {
-        // Configuration Map (can be empty for most simple use cases)
-        Map<String, Object> serverProperties = new HashMap<>();
+
         // Initialize the Tyrus Server with required parameters
-        Server server = new Server("localhost", 8080, "/", serverProperties, Collections.singleton(ChatServerEndpoint.class));
+        Server server = new Server("localhost", 8080, "/ws", null, ChatServerEndpoint.class);
 
         try {
             server.start();
@@ -21,7 +20,8 @@ public class WebSocketServer {
             synchronized (WebSocketServer.class) {
                 WebSocketServer.class.wait();
             }
-                System.in.read(); // Wait for user input to stop the server
+
+            System.in.read(); // Wait for user input to stop the server
 
 
         } catch (Exception e) {

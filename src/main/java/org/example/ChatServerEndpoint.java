@@ -30,6 +30,7 @@ public class ChatServerEndpoint {
 
     @OnClose
     public void onClose(Session session) {
+
         System.out.println("Disconnected: " + session.getId());
     }
 }
